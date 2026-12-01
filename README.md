@@ -2,7 +2,7 @@
 
 Unplan의 Expo / React Native 앱에서 공통 UI 컴포넌트와 디자인 토큰을 사용하는 패키지입니다.
 
-> 초기 기반 구조입니다. 컴포넌트의 시각 사양과 Figma 원본을 확인한 뒤 실제 제품 토큰과 변형을 확정하세요.
+> AI 탭 컴포넌트는 Figma 사양 기반 초안입니다. SUIT/Pretendard 폰트 등록과 아이콘 자산 연결을 앱 환경에서 확인한 뒤 배포하세요.
 
 ## 기술 기준
 
@@ -25,13 +25,17 @@ npm install @unplan/ui
 ## 사용
 
 ```tsx
-import { Button, Chip, MessageInput } from '@unplan/ui';
+import { Button, CardType, Chip, InputCard, Message, MessageInput } from '@unplan/ui';
 import { colors, spacing } from '@unplan/ui/tokens';
 ```
 
 ```tsx
 <Button label="계속" onPress={handleContinue} />
 <Chip label="아이디어 정리" />
+<Message variant="left" text="좋은 점심이에요! 무엇을 도와드릴까요?" />
+<Message variant="right" text="내일 회의 일정을 추가해줘" />
+<CardType variant="pin" />
+<InputCard title="팀플 회의" location="강남역" memo="발표자료 챙기기" />
 <MessageInput value={message} onChangeText={setMessage} onSend={sendMessage} />
 ```
 
@@ -41,7 +45,7 @@ import { colors, spacing } from '@unplan/ui/tokens';
 src/
 ├── components/       # 재사용 가능한 UI 단위
 ├── patterns/         # 제품 영역에 종속된 조합 패턴
-│   └── ai/           # AI 탭 전용 조합 (현재는 기준 문서만)
+│   └── ai/           # AI 탭 배치 가이드
 ├── tokens/           # 색상, 간격, 타이포그래피 등 원시 토큰
 └── index.ts          # 공개 컴포넌트 API
 ```
@@ -51,7 +55,8 @@ src/
 - 컴포넌트는 자체 크기, 내부 패딩, 상태와 변형을 소유합니다.
 - 화면 위치, 하단 세이프 에어리어, 화면 바깥 여백은 앱 화면에서 관리합니다.
 - AI 탭 전용 상·하단 배치는 공용 컴포넌트로 승격하지 않고 앱의 화면 레이아웃 또는 별도 패턴으로 관리합니다.
-- Figma 링크와 확정된 스펙은 컴포넌트가 확정될 때 해당 문서에 추가합니다.
+- AI 탭 컴포넌트의 원본은 [Figma AI 섹션](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=5959-69950&m=dev)입니다.
+- `src/tokens/typography.ts`의 SUIT/Pretendard 글꼴은 앱에서 실제 폰트 파일로 등록해야 합니다.
 
 ## 개발
 
