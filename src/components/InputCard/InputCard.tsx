@@ -1,0 +1,49 @@
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { CardType } from '../CardType';
+import { colors, radius, spacing, typography } from '../../tokens';
+
+export type InputCardProps = {
+  title?: string;
+  schedule?: string;
+  location?: string;
+  memo?: string;
+  onClose?: () => void;
+  onEdit?: () => void;
+  onSubmit?: () => void;
+};
+
+export function InputCard({ title = '제목', schedule = '매주 월· 수·금 09:00 ~ 10:00', location = '강남역', memo = '발표자료 챙기기', onClose, onEdit, onSubmit }: InputCardProps) {
+  return (
+    <View style={styles.root}>
+      <View style={styles.topRow}>
+        <View style={styles.types}><CardType variant="pin" /><CardType variant="repeat" /></View>
+        <Pressable accessibilityRole="button" accessibilityLabel="닫기" onPress={onClose}><Text style={styles.close}>×</Text></Pressable>
+      </View>
+      <View style={styles.content}>
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.detail}>▦   {schedule}</Text>
+        <Text style={styles.detail}>♧   {location}</Text>
+        <Text style={styles.detail}>▱   {memo}</Text>
+      </View>
+      <View style={styles.actions}>
+        <Pressable accessibilityRole="button" onPress={onEdit} style={styles.edit}><Text style={styles.editText}>수정</Text></Pressable>
+        <Pressable accessibilityRole="button" onPress={onSubmit} style={styles.submit}><Text style={styles.submitText}>등록</Text></Pressable>
+      </View>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: { width: '100%', padding: spacing.xl, gap: spacing.lg, borderRadius: radius.card, backgroundColor: colors.glass, shadowColor: colors.white, shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.9, shadowRadius: 10, elevation: 4 },
+  topRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  types: { flexDirection: 'row', gap: spacing.xs },
+  close: { fontSize: 24, color: colors.neutral400 },
+  content: { gap: spacing.sm },
+  title: { ...typography.cardTitle, color: colors.neutral900 },
+  detail: { ...typography.cardBody, color: colors.neutral600 },
+  actions: { flexDirection: 'row', gap: spacing.xs, alignItems: 'center' },
+  edit: { flex: 1, height: 41, borderRadius: radius.pill, backgroundColor: colors.glassStrong, alignItems: 'center', justifyContent: 'center' },
+  submit: { flex: 1, height: 41, borderRadius: radius.pill, backgroundColor: colors.main, alignItems: 'center', justifyContent: 'center' },
+  editText: { ...typography.button, color: colors.neutral600 },
+  submitText: { ...typography.button, color: colors.white }
+});
