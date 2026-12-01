@@ -33,7 +33,9 @@
   ],
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run typecheck"
+    "prepublishOnly": "npm run typecheck",
+    "preview:web": "npm --workspace @unplan/ui-preview run web",
+    "preview:export": "npm --workspace @unplan/ui-preview run export"
   },
   "peerDependencies": {
     "react": ">=19 <20",
@@ -48,5 +50,8 @@
   "publishConfig": {
     "access": "public"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "workspaces": [
+    "preview"
+  ]
 }
