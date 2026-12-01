@@ -58,6 +58,20 @@ src/
 - AI 탭 컴포넌트의 원본은 [Figma AI 섹션](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=5959-69950&m=dev)입니다.
 - `src/tokens/typography.ts`의 SUIT/Pretendard 글꼴은 앱에서 실제 폰트 파일로 등록해야 합니다.
 
+## 웹 미리보기
+
+레포의 Expo 웹 프리뷰는 `preview/`에 있습니다. 컴포넌트와 디자인 토큰을 실제 패키지에서 가져와 렌더링합니다.
+
+로컬 실행:
+
+```sh
+cd preview
+npm install
+npm run web
+```
+
+`main` 브랜치의 컴포넌트 또는 프리뷰 변경은 GitHub Actions로 정적 빌드되어 GitHub Pages에 배포됩니다. 첫 배포 전에 레포의 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정해야 합니다. 이후 배포 주소는 GitHub Actions의 `Deploy UI preview` 실행 결과에서 확인할 수 있습니다.
+
 ## 개발
 
 ```sh
