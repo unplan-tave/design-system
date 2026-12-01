@@ -1,7 +1,14 @@
 import type { TextStyle } from 'react-native';
-/** Starter type scale. Add the product font family after confirming font assets/licensing. */
+
+/** Add the SUIT family to the consuming app's Expo font setup before using these tokens. */
 export const typography = {
-  caption: { fontSize: 12, lineHeight: 16, fontWeight: '400' }, body: { fontSize: 16, lineHeight: 24, fontWeight: '400' },
-  label: { fontSize: 14, lineHeight: 20, fontWeight: '600' }, heading: { fontSize: 20, lineHeight: 28, fontWeight: '700' }
+  captionXS: { fontFamily: 'SUIT', fontSize: 12, lineHeight: 19.2, fontWeight: '400', letterSpacing: -0.2 },
+  bodyS: { fontFamily: 'SUIT', fontSize: 14, lineHeight: 22.4, fontWeight: '300', letterSpacing: -0.2 },
+  bodyM: { fontFamily: 'SUIT', fontSize: 14, lineHeight: 22.4, fontWeight: '400', letterSpacing: -0.14 },
+  cardTitle: { fontFamily: 'Pretendard', fontSize: 20, lineHeight: 24, fontWeight: '600', letterSpacing: -0.2 },
+  cardBody: { fontFamily: 'Pretendard', fontSize: 16, lineHeight: 24, fontWeight: '400', letterSpacing: -0.16 },
+  cardLabel: { fontFamily: 'Pretendard', fontSize: 12, lineHeight: 24, fontWeight: '500', letterSpacing: -0.12 },
+  button: { fontFamily: 'Pretendard', fontSize: 14, lineHeight: 24, fontWeight: '500', letterSpacing: -0.14 }
 } satisfies Record<string, TextStyle>;
+
 export type TypographyToken = keyof typeof typography;
