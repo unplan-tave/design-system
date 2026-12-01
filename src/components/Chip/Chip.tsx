@@ -1,13 +1,36 @@
 import { Pressable, StyleSheet, Text, type PressableProps } from 'react-native';
 import { colors, radius, spacing, typography } from '../../tokens';
-export type ChipProps = Omit<PressableProps, 'children'> & { label: string; selected?: boolean };
-export function Chip({ label, selected = false, style, ...pressableProps }: ChipProps) {
-  return <Pressable accessibilityRole="button" accessibilityState={{ selected }}
-    style={({ pressed }) => [styles.base, selected && styles.selected, pressed && styles.pressed, typeof style === 'function' ? style({ pressed }) : style]} {...pressableProps}>
-    <Text style={[styles.label, selected && styles.selectedLabel]}>{label}</Text>
-  </Pressable>;
+
+export type ChipProps = Omit<PressableProps, 'children'> & {
+  label: string;
+};
+
+export function Chip({ label, style, ...props }: ChipProps) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      style={({ pressed }) => [styles.root, pressed && styles.pressed, style]}
+      {...props}
+    >
+      <Text numberOfLines={1} style={styles.label}>{label}</Text>
+    </Pressable>
+  );
 }
+
 const styles = StyleSheet.create({
-  base: { minHeight: 36, paddingHorizontal: spacing.md, paddingVertical: spacing.xs, borderRadius: radius.pill, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.neutral300, backgroundColor: colors.white, alignItems: 'center', justifyContent: 'center' },
-  selected: { borderColor: colors.accent, backgroundColor: colors.accent }, label: { ...typography.caption, color: colors.neutral700 }, selectedLabel: { color: colors.white }, pressed: { opacity: 0.75 }
+  root: {
+    alignSelf: 'flex-start',
+    justifyContent: 'center',
+    paddingHorizontal: spacing.lg,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.pill,
+    backgroundColor: colors.glassStrong,
+    shadowColor: colors.white,
+    shadowOffset: { width: 0, height: 0 },
+    shadowOpacity: 0.8,
+    shadowRadius: 6,
+    elevation: 2
+  },
+  label: { ...typography.bodyM, color: colors.neutral600 },
+  pressed: { opacity: 0.78 }
 });
