@@ -3,9 +3,12 @@
   "private": true,
   "version": "0.1.0",
   "main": "expo-router/entry",
-  "scripts": { "start": "expo start", "web": "expo start --web", "export": "expo export --platform web" },
+  "scripts": {
+    "start": "expo start",
+    "web": "expo start --web",
+    "export": "expo export --platform web"
+  },
   "dependencies": {
-    "@expo-google-fonts/suit": "^0.4.0",
     "@unplan/ui": "file:..",
     "expo": "~56.0.0",
     "expo-font": "~56.0.0",
@@ -16,5 +19,8 @@
     "react-native": "0.85.0",
     "react-native-web": "0.21.0"
   },
-  "devDependencies": { "@types/react": "~19.1.0", "typescript": "~5.9.2" }
+  "devDependencies": {
+    "@types/react": "~19.1.0",
+    "typescript": "~5.9.2"
+  }
 }
