@@ -37,7 +37,7 @@
   },
   "peerDependencies": {
     "react": ">=19 <20",
-    "react-native": ">=0.83"
+    "react-native": ">=0.85"
   },
   "devDependencies": {
     "@types/react": "^19.0.0",
