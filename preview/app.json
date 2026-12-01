@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "Unplan UI Preview",
+    "slug": "unplan-ui-preview",
+    "version": "1.0.0",
+    "scheme": "unplan-ui-preview",
+    "web": { "bundler": "metro", "output": "static", "name": "Unplan UI Preview" },
+    "plugins": ["expo-router"]
+  }
+}
