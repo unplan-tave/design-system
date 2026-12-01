@@ -37,9 +37,7 @@ jobs:
         run: npm install
       - name: Export web preview
         working-directory: preview
-        env:
-          EXPO_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}/
-        run: npx expo export --platform web --base-url "$EXPO_PUBLIC_BASE_PATH"
+        run: npx expo export --platform web
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload Pages artifact
