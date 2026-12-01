@@ -1,7 +1,15 @@
+import { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button, CardType, Chip, InputCard, Message, MessageInput, colors, radius, spacing } from '@unplan/ui';
 
 export default function PreviewScreen() {
+  useEffect(() => {
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = 'https://fonts.googleapis.com/css2?family=SUIT:wght@300;400;500;600;700&family=Pretendard:wght@400;500;600;700&display=swap';
+    document.head.appendChild(link);
+    return () => { document.head.removeChild(link); };
+  }, []);
   return (
     <ScrollView contentContainerStyle={styles.page}>
       <View style={styles.header}>
