@@ -1,3 +1,4 @@
+import { GlassLayer } from '../GlassLayer';
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { colors, radius, spacing, typography } from '../../tokens';
 import { Chip } from '../Chip';
@@ -47,6 +48,7 @@ export function MessageInput({
       )}
       {showParser && (
         <View style={styles.parser}>
+          <GlassLayer color={colors.glassStrong} radius={radius.card} />
           <View style={styles.parserText}>
             <Text style={styles.parserTitle}>{parserTitle}</Text>
             <Text style={styles.parserDate}>{parserDate}</Text>
@@ -62,6 +64,7 @@ export function MessageInput({
         </View>
       )}
       <View style={styles.inputBar}>
+        <GlassLayer color={colors.glass} radius={radius.card} />
         <View style={styles.leadingGlyph}><Icon name="Plus/24/Default" /></View>
         <TextInput
           accessibilityLabel={inputProps.accessibilityLabel ?? '메시지 입력'}
@@ -90,15 +93,11 @@ const styles = StyleSheet.create({
     paddingRight: spacing.lg,
     paddingVertical: spacing.md,
     borderRadius: radius.card,
-    backgroundColor: colors.glassStrong,
+    overflow: 'hidden',
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    shadowColor: colors.white,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.7,
-    shadowRadius: 6,
-    elevation: 2
+
   },
   parserText: { gap: spacing.xs },
   parserTitle: { ...typography.bodyS, fontWeight: '500', color: colors.neutral700 },
@@ -113,15 +112,11 @@ const styles = StyleSheet.create({
     paddingRight: 13,
     paddingVertical: 10,
     borderRadius: radius.card,
-    backgroundColor: colors.glass,
+    overflow: 'hidden',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    shadowColor: colors.white,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 8,
-    elevation: 3
+
   },
   leadingGlyph: { width: 36, alignItems: 'center', justifyContent: 'center' },
   input: { flex: 1, minWidth: 0, paddingHorizontal: spacing.sm, color: colors.neutral900, ...typography.bodyM },

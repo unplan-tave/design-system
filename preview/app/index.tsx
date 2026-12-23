@@ -1,17 +1,11 @@
-import { useEffect } from 'react';
+import { Header } from '@unplan/ui';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Button, CardType, Chip, InputCard, Message, MessageInput, AIFeature, Icon, ScheduleCard, colors, radius, spacing } from '@unplan/ui';
 
 export default function PreviewScreen() {
-  useEffect(() => {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'https://fonts.googleapis.com/css2?family=SUIT:wght@300;400;500;600;700&family=Pretendard:wght@400;500;600;700&display=swap';
-    document.head.appendChild(link);
-    return () => { document.head.removeChild(link); };
-  }, []);
   return (
     <ScrollView contentContainerStyle={styles.page}>
+      <Header variant="Home" title="Unplan" />
       <View style={styles.header}>
         <Text style={styles.eyebrow}>UNPLAN · DESIGN SYSTEM</Text>
         <Text style={styles.title}>AI Components</Text>
@@ -57,14 +51,14 @@ export default function PreviewScreen() {
 const styles = StyleSheet.create({
   page: { minHeight: '100%', padding: 32, paddingBottom: 64, backgroundColor: '#37383B', gap: 28, maxWidth: 1100, width: '100%', alignSelf: 'center' },
   header: { paddingBottom: 4, gap: 8 },
-  eyebrow: { color: '#A4A7AD', fontSize: 12, letterSpacing: 2, fontWeight: '600' },
-  title: { color: '#FFFFFF', fontSize: 34, fontWeight: '700' },
-  description: { color: '#C4C6CA', fontSize: 15 },
+  eyebrow: { fontFamily: 'Pretendard', color: '#A4A7AD', fontSize: 12, letterSpacing: 2, fontWeight: '600' },
+  title: { fontFamily: 'Pretendard', color: '#FFFFFF', fontSize: 34, fontWeight: '700' },
+  description: { fontFamily: 'Pretendard', color: '#C4C6CA', fontSize: 15 },
   section: { gap: 14 },
-  sectionTitle: { color: '#FFFFFF', fontSize: 18, fontWeight: '600' },
+  sectionTitle: { fontFamily: 'Pretendard', color: '#FFFFFF', fontSize: 18, fontWeight: '600' },
   messageStage: { minHeight: 150, padding: 20, gap: 10, justifyContent: 'center', backgroundColor: '#44464A', borderRadius: radius.medium },
   row: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: spacing.sm },
   inputStage: { padding: 16, gap: 12, backgroundColor: '#44464A', borderRadius: radius.medium },
   cardStage: { maxWidth: 380, padding: 12, borderRadius: radius.medium, backgroundColor: '#44464A' },
-  note: { color: '#B4B7BD', fontSize: 13, lineHeight: 20 }
+  note: { fontFamily: 'Pretendard', color: '#B4B7BD', fontSize: 13, lineHeight: 20 }
 });

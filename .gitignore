@@ -9,3 +9,5 @@ coverage/
 .npmrc.local
 
 .expo/
+
+preview/public/fonts/

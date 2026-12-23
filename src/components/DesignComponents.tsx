@@ -178,7 +178,7 @@ export function Header({ variant = 'Page', title, onBack, onCancel, onDone, sear
     </View> : <>
       {variant === 'Page' && <Pressable accessibilityRole="button" accessibilityLabel="뒤로" onPress={onBack}><Icon name="ArrowLeft/24/Default" /></Pressable>}
       {variant === 'Sheet 2' && <Pressable accessibilityRole="button" onPress={onCancel}><Text style={s.detailText}>취소</Text></Pressable>}
-      {title != null && <Text style={s.headerTitle}>{title}</Text>}
+      {title != null && <Text style={[s.headerTitle, variant === 'Home' && s.homeTitle]}>{title}</Text>}
       {sheet && <Pressable accessibilityRole="button" onPress={onDone}><Text style={s.headerDone}>완료</Text></Pressable>}
       {variant === 'Home' && !actions && <View style={s.detailRow}><Glyph name="headerHome1" /><Glyph name="headerHome2" /></View>}
       {actions}
@@ -225,6 +225,7 @@ const s = StyleSheet.create({
   pinActions: { flexDirection: 'row', gap: 8, marginTop: 'auto' },
   pinButton: { height: 36, borderRadius: 30, paddingHorizontal: 22, justifyContent: 'center', backgroundColor: colors.glass },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: spacing.md },
+  homeTitle: { fontFamily: 'Barlow', fontWeight: '600' },
   pageHeader: { paddingTop: 64 }, headerTitle: { ...typography.titleS, color: colors.neutral900, flexShrink: 1 },
   headerDone: { ...typography.button, color: colors.mainDark },
   searchBar: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 15, backgroundColor: colors.neutral200 },
