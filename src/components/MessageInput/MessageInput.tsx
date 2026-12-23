@@ -1,6 +1,9 @@
 import { Pressable, StyleSheet, Text, TextInput, View, type TextInputProps } from 'react-native';
 import { colors, radius, spacing, typography } from '../../tokens';
 import { Chip } from '../Chip';
+import { Icon } from '../Icon';
+import { SvgXml } from 'react-native-svg';
+import { uiIcons } from '../../assets/uiIcons';
 
 export type MessageInputProps = Omit<TextInputProps, 'onSubmitEditing' | 'returnKeyType'> & {
   onSend: () => void;
@@ -50,16 +53,16 @@ export function MessageInput({
           </View>
           <View style={styles.parserActions}>
             <Pressable accessibilityRole="button" accessibilityLabel="파서 펼치기" onPress={onExpandParser} style={styles.iconButton}>
-              <Text style={styles.iconGlyph}>⤢</Text>
+              <Icon name="Expand/24/Default" size={18} />
             </Pressable>
             <Pressable accessibilityRole="button" accessibilityLabel="파서에 항목 추가" onPress={onAddParser} style={styles.iconButton}>
-              <Text style={styles.iconGlyph}>＋</Text>
+              <Icon name="Plus/20/Default" size={18} />
             </Pressable>
           </View>
         </View>
       )}
       <View style={styles.inputBar}>
-        <Text style={styles.leadingGlyph}>＋</Text>
+        <View style={styles.leadingGlyph}><Icon name="Plus/24/Default" /></View>
         <TextInput
           accessibilityLabel={inputProps.accessibilityLabel ?? '메시지 입력'}
           placeholder=""
@@ -70,7 +73,7 @@ export function MessageInput({
           {...inputProps}
         />
         <Pressable accessibilityRole="button" accessibilityLabel="전송" disabled={!canSend} onPress={onSend} style={({ pressed }) => [styles.sendButton, !canSend && styles.sendDisabled, pressed && styles.pressed]}>
-          <Text style={styles.sendGlyph}>➜</Text>
+          <SvgXml xml={uiIcons.send} width={41} height={41} />
         </Pressable>
       </View>
     </View>
@@ -120,7 +123,7 @@ const styles = StyleSheet.create({
     shadowRadius: 8,
     elevation: 3
   },
-  leadingGlyph: { width: 36, textAlign: 'center', fontSize: 28, color: colors.neutral600 },
+  leadingGlyph: { width: 36, alignItems: 'center', justifyContent: 'center' },
   input: { flex: 1, minWidth: 0, paddingHorizontal: spacing.sm, color: colors.neutral900, ...typography.bodyM },
   sendButton: { width: 41, height: 41, borderRadius: 21, backgroundColor: colors.main, alignItems: 'center', justifyContent: 'center' },
   sendGlyph: { fontSize: 22, color: colors.white },

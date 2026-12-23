@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Button, CardType, Chip, InputCard, Message, MessageInput, colors, radius, spacing } from '@unplan/ui';
+import { Button, CardType, Chip, InputCard, Message, MessageInput, AIFeature, Icon, ScheduleCard, colors, radius, spacing } from '@unplan/ui';
 
 export default function PreviewScreen() {
   useEffect(() => {
@@ -39,6 +39,15 @@ export default function PreviewScreen() {
       <View style={styles.section}>
         <Text style={styles.sectionTitle}>Button & Chip</Text>
         <View style={styles.row}><Chip label="선택지 1" /><Chip label="선택지 2" /><Button label="등록" onPress={() => {}} /></View>
+      </View>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Figma v2</Text>
+        <View style={styles.row}>
+          <Chip label="선택지" selected />
+          <AIFeature feature="briefing" selected />
+          <Icon name="Calendar/24/Default" />
+          <ScheduleCard variant="Card/Daily/Progress" />
+        </View>
       </View>
       <Text style={styles.note}>화면 배경은 컴포넌트의 글래스 효과를 확인하기 위한 샘플입니다. 최종 제품 토큰과 비교해 보세요.</Text>
     </ScrollView>

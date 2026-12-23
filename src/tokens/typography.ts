@@ -1,14 +1,24 @@
 import type { TextStyle } from 'react-native';
+import { figmaTextStyles } from './figma';
 
-/** Add the SUIT family to the consuming app's Expo font setup before using these tokens. */
+const textStyle = (size: number, weight: TextStyle['fontWeight'], linePercent = 160) => ({
+  fontFamily: 'Pretendard', fontSize: size, fontWeight: weight,
+  lineHeight: size * linePercent / 100, letterSpacing: size * -0.02
+} satisfies TextStyle);
+
+/** React Native uses absolute line heights and letter spacing. */
 export const typography = {
-  captionXS: { fontFamily: 'SUIT', fontSize: 12, lineHeight: 19.2, fontWeight: '400', letterSpacing: -0.2 },
-  bodyS: { fontFamily: 'SUIT', fontSize: 14, lineHeight: 22.4, fontWeight: '300', letterSpacing: -0.2 },
-  bodyM: { fontFamily: 'SUIT', fontSize: 14, lineHeight: 22.4, fontWeight: '400', letterSpacing: -0.14 },
-  cardTitle: { fontFamily: 'Pretendard', fontSize: 20, lineHeight: 24, fontWeight: '600', letterSpacing: -0.2 },
-  cardBody: { fontFamily: 'Pretendard', fontSize: 16, lineHeight: 24, fontWeight: '400', letterSpacing: -0.16 },
-  cardLabel: { fontFamily: 'Pretendard', fontSize: 12, lineHeight: 24, fontWeight: '500', letterSpacing: -0.12 },
-  button: { fontFamily: 'Pretendard', fontSize: 14, lineHeight: 24, fontWeight: '500', letterSpacing: -0.14 }
+  captionXS: textStyle(figmaTextStyles['caption XS'].fontSize, '400'),
+  bodyS: textStyle(figmaTextStyles['Body S'].fontSize, '300'),
+  bodyM: textStyle(figmaTextStyles['Body M'].fontSize, '400'),
+  titleS: textStyle(figmaTextStyles['Title S'].fontSize, '600'),
+  titleM: textStyle(figmaTextStyles['Title M'].fontSize, '700'),
+  titleL: textStyle(figmaTextStyles['Title L'].fontSize, '700', 140),
+  display: textStyle(figmaTextStyles.Display.fontSize, '800'),
+  cardTitle: textStyle(20, '600', 120),
+  cardBody: textStyle(16, '400', 150),
+  cardLabel: textStyle(12, '500'),
+  button: textStyle(14, '500')
 } satisfies Record<string, TextStyle>;
 
 export type TypographyToken = keyof typeof typography;

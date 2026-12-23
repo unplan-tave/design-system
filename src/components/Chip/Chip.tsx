@@ -1,36 +1,32 @@
-import { Pressable, StyleSheet, Text, type PressableProps } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type PressableProps } from 'react-native';
 import { colors, radius, spacing, typography } from '../../tokens';
 
 export type ChipProps = Omit<PressableProps, 'children'> & {
   label: string;
+  selected?: boolean;
 };
 
-export function Chip({ label, style, ...props }: ChipProps) {
+export function Chip({ label, selected = false, style, ...props }: ChipProps) {
   return (
-    <Pressable
-      accessibilityRole="button"
-      style={({ pressed }) => [styles.root, pressed && styles.pressed, style]}
-      {...props}
-    >
-      <Text numberOfLines={1} style={styles.label}>{label}</Text>
+    <Pressable accessibilityRole="button" accessibilityState={{ selected }}
+      style={state => [styles.root, selected && styles.selected,
+        typeof style === 'function' ? style(state) : style]} {...props}>
+      {({ pressed }) => <>
+        {pressed && <View pointerEvents="none" style={styles.overlay} />}
+        <Text numberOfLines={1} style={[styles.label, selected && styles.selectedLabel]}>{label}</Text>
+      </>}
     </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   root: {
-    alignSelf: 'flex-start',
-    justifyContent: 'center',
-    paddingHorizontal: spacing.lg,
-    paddingVertical: spacing.sm,
-    borderRadius: radius.pill,
-    backgroundColor: colors.glassStrong,
-    shadowColor: colors.white,
-    shadowOffset: { width: 0, height: 0 },
-    shadowOpacity: 0.8,
-    shadowRadius: 6,
-    elevation: 2
+    alignSelf: 'flex-start', minHeight: 38, justifyContent: 'center',
+    paddingHorizontal: spacing.xxl, paddingVertical: spacing.md,
+    borderRadius: radius.pill, backgroundColor: colors.glassStrong, overflow: 'hidden'
   },
-  label: { ...typography.bodyM, color: colors.neutral600 },
-  pressed: { opacity: 0.78 }
+  selected: { backgroundColor: colors.main },
+  label: { ...typography.button, fontWeight: '400', color: colors.neutral600 },
+  selectedLabel: { color: colors.white },
+  overlay: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(4, 5, 6, 0.1)' }
 });

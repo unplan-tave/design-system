@@ -1,5 +1,6 @@
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { CardType } from '../CardType';
+import { Icon } from '../Icon';
 import { colors, radius, spacing, typography } from '../../tokens';
 
 export type InputCardProps = {
@@ -17,13 +18,13 @@ export function InputCard({ title = '제목', schedule = '매주 월· 수·금 
     <View style={styles.root}>
       <View style={styles.topRow}>
         <View style={styles.types}><CardType variant="pin" /><CardType variant="repeat" /></View>
-        <Pressable accessibilityRole="button" accessibilityLabel="닫기" onPress={onClose}><Text style={styles.close}>×</Text></Pressable>
+        <Pressable accessibilityRole="button" accessibilityLabel="닫기" onPress={onClose}><Icon name="Close/24/Default" /></Pressable>
       </View>
       <View style={styles.content}>
         <Text style={styles.title}>{title}</Text>
-        <Text style={styles.detail}>▦   {schedule}</Text>
-        <Text style={styles.detail}>♧   {location}</Text>
-        <Text style={styles.detail}>▱   {memo}</Text>
+        <View style={styles.detailRow}><Icon name="Calendar/16/Default" /><Text style={styles.detail}>{schedule}</Text></View>
+        <View style={styles.detailRow}><Icon name="Navigation/16/Default" /><Text style={styles.detail}>{location}</Text></View>
+        <View style={styles.detailRow}><Icon name="File/16/Default" /><Text style={styles.detail}>{memo}</Text></View>
       </View>
       <View style={styles.actions}>
         <Pressable accessibilityRole="button" onPress={onEdit} style={styles.edit}><Text style={styles.editText}>수정</Text></Pressable>
@@ -40,6 +41,7 @@ const styles = StyleSheet.create({
   close: { fontSize: 24, color: colors.neutral400 },
   content: { gap: spacing.sm },
   title: { ...typography.cardTitle, color: colors.neutral900 },
+  detailRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   detail: { ...typography.cardBody, color: colors.neutral600 },
   actions: { flexDirection: 'row', gap: spacing.xs, alignItems: 'center' },
   edit: { flex: 1, height: 41, borderRadius: radius.pill, backgroundColor: colors.glassStrong, alignItems: 'center', justifyContent: 'center' },

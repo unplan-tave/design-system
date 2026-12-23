@@ -6,3 +6,4 @@ export { radius } from './radius';
 export type { RadiusToken } from './radius';
 export { typography } from './typography';
 export type { TypographyToken } from './typography';
+export { figmaVariables, figmaTextStyles, figmaPaintStyles, figmaEffectStyles, figmaGridStyles } from './figma';

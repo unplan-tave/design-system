@@ -4,3 +4,7 @@ export * from './Chip';
 export * from './InputCard';
 export * from './Message';
 export * from './MessageInput';
+export * from './Icon';
+export * from './DesignComponents';
+export * from './FigmaComponent';
+export * from './Input';
