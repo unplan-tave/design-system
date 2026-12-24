@@ -1,6 +1,6 @@
 import { Header } from '@unplan/ui';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import { Button, CardType, Chip, InputCard, Message, MessageInput, AIFeature, Icon, ScheduleCard, colors, radius, spacing } from '@unplan/ui';
+import { Button, CardType, Chip, InputCard, Message, MessageInput, AIFeature, Icon, colors, radius, spacing } from '@unplan/ui';
 
 export default function PreviewScreen() {
   return (
@@ -40,7 +40,6 @@ export default function PreviewScreen() {
           <Chip label="선택지" selected />
           <AIFeature feature="briefing" selected />
           <Icon name="Calendar/24/Default" />
-          <ScheduleCard variant="Card/Daily/Progress" />
         </View>
       </View>
       <Text style={styles.note}>화면 배경은 컴포넌트의 글래스 효과를 확인하기 위한 샘플입니다. 최종 제품 토큰과 비교해 보세요.</Text>
