@@ -94,3 +94,28 @@ npm pack --dry-run
 - 공개 API는 `src/index.ts`에서 명시적으로 export합니다.
 - 컴포넌트마다 props 타입을 제공하고, 불필요한 앱 상태·네트워크 의존성을 두지 않습니다.
 - 변경은 작은 단위로 PR에 올리고, 사용 예시와 Figma 사양을 함께 갱신합니다.
+
+## Figma v2 동기화
+
+[Figma 디자인 시스템](https://www.figma.com/design/jMT5EeslV5aJqUZ3hPXvzu/TAVE--Unplan-?node-id=5760-56912)의 변수와 스타일을 반영합니다. 이름에 `(v1)`이 포함된 항목은 패키지에서 제외합니다.
+
+- `figmaVariables`, `figmaTextStyles`, `figmaPaintStyles`, `figmaEffectStyles`, `figmaGridStyles`는 `@unplan/ui/tokens`에서 가져올 수 있습니다.
+- `Icon`과 `BrandAsset`은 Figma에서 내보낸 SVG를 사용합니다. 앱에서 `react-native-svg` 15를 설치하세요.
+- `figmaIcons`, `figmaBrandAssets`에서 사용 가능한 이름과 크기를 확인할 수 있습니다.
+- `ScheduleCard`와 `FigmaComponent`는 Figma 벡터 그래픽 위에 네이티브 텍스트를 표시합니다. 고정 크기 변형이며 텍스트 변경 시 필요한 경우 `textStyles`로 위치와 폭을 조정하세요.
+- `figmaScenes`에서 텍스트 레이어 ID를 확인해 `textOverrides`에 전달할 수 있습니다.
+- `design/figma-components.json`은 컴포넌트와 변형의 사양 목록입니다.
+
+```tsx
+import { AIFeature, Icon, ScheduleCard, figmaScenes } from '@unplan/ui';
+import { figmaVariables, figmaTextStyles } from '@unplan/ui/tokens';
+
+<Icon name="Calendar/24/Default" />
+<AIFeature feature="briefing" selected onPress={openBriefing} />
+<ScheduleCard
+  variant="Card/Daily/Progress"
+  textOverrides={{ [figmaScenes['Card/Daily/Progress'].texts[0].id]: '팀 회의' }}
+/>
+```
+
+Pretendard 및 SUIT 글꼴은 앱에서 등록해야 합니다. SVG 필터와 글꼴 렌더링은 플랫폼별로 확인하세요.
